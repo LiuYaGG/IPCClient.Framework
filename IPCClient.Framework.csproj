@@ -1,0 +1,80 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>IPCClient</RootNamespace>
+    <AssemblyName>IPCClient.Framework</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+    <Platforms>AnyCPU;x86;x64</Platforms>
+    <RuntimeIdentifiers>win-x86;win-x64</RuntimeIdentifiers>
+    <Prefer32Bit>false</Prefer32Bit>
+    <RestoreAdditionalProjectSources>$(MSBuildThisFileDirectory)packages;$(RestoreAdditionalProjectSources)</RestoreAdditionalProjectSources>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="IPC.Plc.Framework" Version="[1.0.0]" GeneratePathProperty="true" />
+    <None Update="packages\*.nupkg" Visible="false" />
+    <None Include="$(PkgIPC_Plc_Framework)\licenses\**\*" Link="licenses\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Update="ChangeHistoryDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ChangeHistoryDialog.Designer.cs">
+      <DependentUpon>ChangeHistoryDialog.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="ChangeHistoryDialog.resx">
+      <DependentUpon>ChangeHistoryDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Update="DetailDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="DetailDialog.Designer.cs">
+      <DependentUpon>DetailDialog.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="DetailDialog.resx">
+      <DependentUpon>DetailDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Update="WriteDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="WriteDialog.Designer.cs">
+      <DependentUpon>WriteDialog.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="WriteDialog.resx">
+      <DependentUpon>WriteDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Update="DriverSettingsDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="DriverSettingsDialog.Designer.cs">
+      <DependentUpon>DriverSettingsDialog.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="DriverSettingsDialog.resx">
+      <DependentUpon>DriverSettingsDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <!-- 各标签页保留各自的事件代码，共用主窗体的设计器和资源。 -->
+    <Compile Update="MainForm.Layout.cs;MainForm.Monitor.cs;MainForm.Virtual.cs;MainForm.Siemens.cs;MainForm.Mitsubishi.cs;MainForm.Modbus.cs;MainForm.Omron.cs;MainForm.Rockwell.cs;MainForm.Beckhoff.cs;MainForm.LocalPlc.cs;MainForm.OtherPlc.cs;MainForm.Robot.cs;MainForm.Industrial.cs;MainForm.Meter.cs;MainForm.Equipment.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+
+</Project>

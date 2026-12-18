@@ -1,0 +1,21 @@
+# Visual Studio and .NET build output
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+[Tt]est[Rr]esults/
+[Pp]ublish/
+*.pubxml
+*.log
+
+# Local IDE settings and secrets
+.idea/
+.vscode/
+.env
+*.pfx
+*.p12
+*.key
