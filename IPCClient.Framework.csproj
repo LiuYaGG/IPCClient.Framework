@@ -19,7 +19,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="IPC.Plc.Framework" Version="[1.0.0]" GeneratePathProperty="true" />
+    <PackageReference Include="IPC.Plc.Framework" Version="[1.0.1]" GeneratePathProperty="true" />
     <None Update="packages\*.nupkg" Visible="false" />
     <None Include="$(PkgIPC_Plc_Framework)\licenses\**\*" Link="licenses\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

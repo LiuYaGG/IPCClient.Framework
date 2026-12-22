@@ -4,16 +4,16 @@
     ".NETFramework,Version=v4.8": {
       "IPC.Plc.Framework": {
         "type": "Direct",
-        "requested": "[1.0.0, 1.0.0]",
-        "resolved": "1.0.0",
-        "contentHash": "2za2xqWyh/gpVSRmAj/qRPmK7f5/IWaW44+bQPt7WeUrJhg9QKYk1+ruWp1skGqQ6jxpXnBnSTMRKoDnwRx14Q==",
+        "requested": "[1.0.1, 1.0.1]",
+        "resolved": "1.0.1",
+        "contentHash": "Mevu/IJ0JaNWVFPYjTaC6ltDbQNZvhctFoXcP/slpo/rmAtZ06NoSE2JjdzbPEidLCdvcoc4kdOXB4fGzHSIDg==",
         "dependencies": {
           "AMQPNetLite": "2.5.1",
-          "BACnet": "3.0.2",
+          "BACnet": "4.0.0",
           "Beckhoff.TwinCAT.Ads": "7.0.292",
           "BouncyCastle.Cryptography": "2.6.2",
           "EEIP.NetStandard": "1.0.1",
-          "Lextm.SharpSnmpLib": "12.5.7",
+          "Lextm.SharpSnmpLib": "12.5.11",
           "Microsoft.Bcl.AsyncInterfaces": "10.0.16",
           "NModbus": "3.0.83",
           "NModbus.Serial": "3.0.83",
@@ -23,7 +23,7 @@
           "System.Security.Cryptography.Pkcs": "10.0.16",
           "System.Text.Json": "10.0.16",
           "System.Threading.Tasks.Extensions": "4.6.3",
-          "log4net": "3.5.0"
+          "log4net": "3.6.0"
         }
       },
       "AMQPNetLite": {
@@ -33,12 +33,10 @@
       },
       "BACnet": {
         "type": "Transitive",
-        "resolved": "3.0.2",
-        "contentHash": "v9LzuZ++X4jZG0WMuofUSnp2fGfos/wjzdmZGc7VLXZnzNg+Jq1qJ4eYEjGtmMr+aNU5qchMcqVj1r7noB0NBw==",
+        "resolved": "4.0.0",
+        "contentHash": "AkASwfci9wogU47pUFnNEE8vdXNcZJoHIz/SMuxJJMDgykoGVco1g3NF3Lt3KvRNg/XUa548Y9QojjqcytZz9g==",
         "dependencies": {
-          "Common.Logging": "3.4.1",
-          "PacketDotNet": "0.13.0",
-          "SharpPcap": "4.2.0"
+          "Microsoft.Extensions.Logging.Abstractions": "8.0.3"
         }
       },
       "Beckhoff.TwinCAT.Ads": {
@@ -112,22 +110,6 @@
         "resolved": "2.6.2",
         "contentHash": "7oWOcvnntmMKNzDLsdxAYqApt+AjpRpP2CShjMfIa3umZ42UQMvH0tl1qAliYPNYO6vTdcGMqnRrCPmsfzTI1w=="
       },
-      "Common.Logging": {
-        "type": "Transitive",
-        "resolved": "3.4.1",
-        "contentHash": "5eZ/vgEOqzLg4PypZqnJ+wMhhgHyckicbZY4iDxqQ4FtOz0CpdYZ0xQ78aszMzeAJZiLLb5VdR9tPfunVQLz6g==",
-        "dependencies": {
-          "Common.Logging.Core": "3.4.1"
-        }
-      },
-      "Common.Logging.Core": {
-        "type": "Transitive",
-        "resolved": "3.4.1",
-        "contentHash": "wLHldZHvxsSD6Ahonfj00/SkfHfKqO+YT6jsUwVm8Rch1REL9IArHAcSLXxYxYfu5/4ydGtmXvOtaH3AkVPu0A==",
-        "dependencies": {
-          "Microsoft.CSharp": "4.0.1"
-        }
-      },
       "CommunityToolkit.HighPerformance": {
         "type": "Transitive",
         "resolved": "8.4.0",
@@ -146,13 +128,13 @@
       },
       "Lextm.SharpSnmpLib": {
         "type": "Transitive",
-        "resolved": "12.5.7",
-        "contentHash": "k631wRQNnFOpKxsYyziPp1UR4v+IBFS81nnmQyQa+RxSlmYjoLViNXINV43Aa49kQO1ulSUmGTI9DD94z0HAHg=="
+        "resolved": "12.5.11",
+        "contentHash": "glWSiemOuyJousVNdWo9kXcIFs11OM9t1pCOKdtIKNy9SlbbLWxYGr/2TJoobKw/cW8jlNM3X2pKx7uXpB40Vg=="
       },
       "log4net": {
         "type": "Transitive",
-        "resolved": "3.5.0",
-        "contentHash": "JJJ1L3/WJZA8OAyaz0ghG8+DNo2t9qn0nbV3HzIBVMheO62R1Zdz+mvyizpYsYDu/+k35tg324r2P/LCvAtfKw=="
+        "resolved": "3.6.0",
+        "contentHash": "LKkom1WX2wJWe7COrfGvQwaobvLrzxI2ky/IrEFyQlsmj/HGTy284fKiTqb1IusL7zozOgKlzAp56twVMyujBw=="
       },
       "Microsoft.Bcl.AsyncInterfaces": {
         "type": "Transitive",
@@ -176,11 +158,6 @@
         "type": "Transitive",
         "resolved": "6.0.0",
         "contentHash": "GI4jcoi6eC9ZhNOQylIBaWOQjyGaR8T6N3tC1u8p3EXfndLCVNNWa+Zp+ocjvvS3kNBN09Zma2HXL0ezO0dRfw=="
-      },
-      "Microsoft.CSharp": {
-        "type": "Transitive",
-        "resolved": "4.0.1",
-        "contentHash": "17h8b5mXa87XYKrrVqdgZ38JefSUqLChUQpXgSnpzsM0nDOhE40FTeNWOJ/YmySGV6tG6T8+hjz6vxbknHJr6A=="
       },
       "Microsoft.Extensions.Configuration": {
         "type": "Transitive",
@@ -354,11 +331,6 @@
           "System.Threading.Tasks.Extensions": "4.6.3"
         }
       },
-      "PacketDotNet": {
-        "type": "Transitive",
-        "resolved": "0.13.0",
-        "contentHash": "uxoebIuWxvHcMEfYKHgLyYvaYabM2UiDnr7zWV8vLRBJclr7xSqULSRQlSzCQ2YTkpAI5zB5oYVNEdbD3gewdA=="
-      },
       "PooledAwait": {
         "type": "Transitive",
         "resolved": "1.0.49",
@@ -377,14 +349,6 @@
           "PooledAwait": "1.0.49",
           "System.IO.Pipelines": "8.0.0",
           "System.Threading.Channels": "8.0.0"
-        }
-      },
-      "SharpPcap": {
-        "type": "Transitive",
-        "resolved": "4.2.0",
-        "contentHash": "f156C8z8gFgExPOAqVTu5HNeXIy43SMKgAzjWTi/ZoZx8Yc0wtQ+nzcee0d/r8CUIk0FBhmSwrVvGPx616CWzQ==",
-        "dependencies": {
-          "PacketDotNet": "0.13.0"
         }
       },
       "System.Buffers": {
