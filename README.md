@@ -2,7 +2,7 @@
 
 IPCClient.Framework 是一款 Windows 桌面工具，可测试 PLC 连接、监控及写入点位、查看数值变化。程序基于 .NET Framework 4.8 WinForms 和 `IPC.Plc.Framework`，提供 13 个设备标签页和 64 个驱动。手动写入复用监控中的 `PlcTag.WriteAsync`。
 
-项目已配置本地 NuGet 包源，通信库随仓库保存在 `packages/IPC.Plc.Framework.1.0.2.nupkg`。首次构建需从 NuGet 还原第三方依赖。运行已编译的客户端只需安装 .NET Framework 4.8 或 4.8.1，并保留程序目录中的依赖文件。
+项目已配置本地 NuGet 包源，通信库随仓库保存在 `packages/IPC.Plc.Framework.2.0.0.nupkg`。首次构建需从 NuGet 还原第三方依赖。运行已编译的客户端只需安装 .NET Framework 4.8 或 4.8.1，并保留程序目录中的依赖文件。
 
 ## 先试用虚拟 PLC
 

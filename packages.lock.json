@@ -13,9 +13,9 @@
       },
       "IPC.Plc.Framework": {
         "type": "Direct",
-        "requested": "[1.0.2, 1.0.2]",
-        "resolved": "1.0.2",
-        "contentHash": "/C7lmqkbxgR2IXUZdced5TPESwcAttPuUkJSyPP3We6LmuhYCbLY4Elrdivx0G7w2UUdveRccH91K+gPPOzuKw==",
+        "requested": "[2.0.0, 2.0.0]",
+        "resolved": "2.0.0",
+        "contentHash": "lttDpsWfWQNT+mzpbR5MqJs+98pWrR/g0QmoobG/lNHoBNUaEq8sDsjrGUr6fKYp4JpMM9rui+SOSkLAh7/wIw==",
         "dependencies": {
           "AMQPNetLite": "2.5.1",
           "BACnet": "4.0.0",
