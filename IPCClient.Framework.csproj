@@ -19,6 +19,9 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="WindowsBase" />
+    <PackageReference Include="DocumentFormat.OpenXml" Version="3.1.1" />
     <PackageReference Include="IPC.Plc.Framework" Version="[1.0.1]" GeneratePathProperty="true" />
     <None Update="packages\*.nupkg" Visible="false" />
     <None Include="$(PkgIPC_Plc_Framework)\licenses\**\*" Link="licenses\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
@@ -34,6 +37,12 @@
     <EmbeddedResource Update="MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
     </EmbeddedResource>
+    <Compile Update="ImportDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ImportDialog.Designer.cs">
+      <DependentUpon>ImportDialog.cs</DependentUpon>
+    </Compile>
     <Compile Update="ChangeHistoryDialog.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -71,7 +80,7 @@
       <DependentUpon>DriverSettingsDialog.cs</DependentUpon>
     </EmbeddedResource>
     <!-- 各标签页保留各自的事件代码，共用主窗体的设计器和资源。 -->
-    <Compile Update="MainForm.Layout.cs;MainForm.Monitor.cs;MainForm.Virtual.cs;MainForm.Siemens.cs;MainForm.Mitsubishi.cs;MainForm.Modbus.cs;MainForm.Omron.cs;MainForm.Rockwell.cs;MainForm.Beckhoff.cs;MainForm.LocalPlc.cs;MainForm.OtherPlc.cs;MainForm.Robot.cs;MainForm.Industrial.cs;MainForm.Meter.cs;MainForm.Equipment.cs">
+    <Compile Update="MainForm.Transfer.cs;MainForm.Layout.cs;MainForm.Monitor.cs;MainForm.Virtual.cs;MainForm.Siemens.cs;MainForm.Mitsubishi.cs;MainForm.Modbus.cs;MainForm.Omron.cs;MainForm.Rockwell.cs;MainForm.Beckhoff.cs;MainForm.LocalPlc.cs;MainForm.OtherPlc.cs;MainForm.Robot.cs;MainForm.Industrial.cs;MainForm.Meter.cs;MainForm.Equipment.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
       <SubType>Code</SubType>
     </Compile>

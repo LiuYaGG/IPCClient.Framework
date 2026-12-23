@@ -35,7 +35,7 @@ internal sealed class DeviceSession : IAsyncDisposable
     internal PlcDriverPluginInfo Driver { get; }
     internal PlcConnectionOptions Options { get; set; }
     internal int Period { get; set; } = 1000;
-    internal List<MonitorPoint> Points { get; } = [];
+    internal List<MonitorPoint> Points { get; private set; } = [];
     internal string? HostLabel => Driver.ConnectionParameters.FirstOrDefault(p => p.Key == "host")?.Label;
     internal string? PortLabel => Driver.ConnectionParameters.FirstOrDefault(p => p.Key == "port")?.Label;
     internal bool HasHost => HostLabel != null;
@@ -124,7 +124,7 @@ internal sealed class DeviceSession : IAsyncDisposable
         return "驱动连接测试通过，测试连接已释放。";
     }
 
-    private void Validate(PointDefinition point)
+    internal void Validate(PointDefinition point)
     {
         if (point.Address.Length == 0) throw new ArgumentException("请填写点位地址。");
         if (point.Period is < 0 or > 86400000 or (> 0 and < 100))
@@ -248,6 +248,32 @@ internal sealed class DeviceSession : IAsyncDisposable
         }
         if (old != null) Points.RemoveAt(index);
         if (next != null) Points.Insert(index, next);
+    }
+
+    // 在界面线程一次性提交已校验的结果。替换设备或点表时清除旧采样记录。
+    internal void ApplyImport(DeviceSession incoming, bool append)
+    {
+        if (Running) throw new InvalidOperationException("请先断开当前设备的监控。");
+        if (incoming.Driver.DriverId != Driver.DriverId)
+            throw new InvalidOperationException("导入文件的协议与当前设备不同。");
+        if (append)
+        {
+            var names = new HashSet<string>(Points.Select(p => p.Definition.Name), StringComparer.OrdinalIgnoreCase);
+            foreach (var point in incoming.Points)
+                if (!names.Add(point.Definition.Name))
+                    throw new InvalidOperationException($"已有同名点位“{point.Definition.Name}”，无法追加。请修改名称或选择替换。");
+            Points.AddRange(incoming.Points);
+        }
+        else
+        {
+            Options = incoming.Options;
+            Period = incoming.Period;
+            Simulate = incoming.Simulate;
+            Points = incoming.Points;
+            lock (_history) _history.Clear();
+        }
+        Filter = "";
+        _error = "";
     }
 
     internal async Task StartAsync()

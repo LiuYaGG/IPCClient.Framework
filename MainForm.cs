@@ -318,6 +318,8 @@ namespace IPCClient
             _remove.Enabled = idle && _editing == null && Selected != null;
             _save.Text = _editing != null ? "保存修改" : _saveCaption;
             _save.Enabled = idle;
+            _import.Enabled = idle && !_active.Running && _editing == null && !_closing;
+            _export.Enabled = idle && _editing == null && !_closing;
         }
 
         private void UpdateState()

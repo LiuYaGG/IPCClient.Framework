@@ -154,7 +154,7 @@ namespace IPCClient
         private static bool IsTrue(string value) =>
             value == "1" || string.Equals(value, "true", StringComparison.OrdinalIgnoreCase);
 
-        private static string? ValidateField(Parameter field, Dictionary<string, string> values)
+        internal static string? ValidateField(Parameter field, Dictionary<string, string> values)
         {
             var value = values[field.Key];
             if (field.Required && string.IsNullOrWhiteSpace(value))
@@ -212,7 +212,7 @@ namespace IPCClient
         }
 
         // The catalog uses camelCase connection properties and a separate driverOptions.* namespace.
-        private sealed class Settings(PlcConnectionOptions source)
+        internal sealed class Settings(PlcConnectionOptions source)
         {
             private const string Prefix = "driverOptions.";
             private static readonly JsonSerializerOptions Format = new()

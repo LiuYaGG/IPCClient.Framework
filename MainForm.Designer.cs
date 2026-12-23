@@ -25,6 +25,8 @@
             this.signalMark = new System.Windows.Forms.Panel();
             this.titleLabel = new System.Windows.Forms.Label();
             this._global = new System.Windows.Forms.Label();
+            this._import = new System.Windows.Forms.Button();
+            this._export = new System.Windows.Forms.Button();
             this.deviceTabs = new System.Windows.Forms.TabControl();
             this.tabVirtual = new System.Windows.Forms.TabPage();
             this.pageVirtualConnectionTitle = new System.Windows.Forms.Label();
@@ -341,6 +343,8 @@
             this.headerPanel.Controls.Add(this.signalMark);
             this.headerPanel.Controls.Add(this.titleLabel);
             this.headerPanel.Controls.Add(this._global);
+            this.headerPanel.Controls.Add(this._import);
+            this.headerPanel.Controls.Add(this._export);
             this.headerPanel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.headerPanel.Location = new System.Drawing.Point(0, 0);
             this.headerPanel.Name = "headerPanel";
@@ -360,7 +364,7 @@
             //
             this.titleLabel.Location = new System.Drawing.Point(62, 0);
             this.titleLabel.Name = "titleLabel";
-            this.titleLabel.Size = new System.Drawing.Size(275, 54);
+            this.titleLabel.Size = new System.Drawing.Size(205, 54);
             this.titleLabel.TabIndex = 1;
             this.titleLabel.AutoEllipsis = true;
             this.titleLabel.ForeColor = System.Drawing.Color.White;
@@ -372,15 +376,51 @@
             // _global
             //
             this._global.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            this._global.Location = new System.Drawing.Point(345, 0);
+            this._global.Location = new System.Drawing.Point(275, 0);
             this._global.Name = "_global";
-            this._global.Size = new System.Drawing.Size(955, 54);
+            this._global.Size = new System.Drawing.Size(841, 54);
             this._global.TabIndex = 2;
             this._global.AutoEllipsis = true;
             this._global.ForeColor = System.Drawing.Color.FromArgb(202, 220, 248);
             this._global.Text = "0 个监控中      /      0 个已连接";
             this._global.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this._global.UseMnemonic = false;
+            //
+            // _import
+            //
+            this._import.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this._import.Location = new System.Drawing.Point(1132, 10);
+            this._import.Name = "_import";
+            this._import.Size = new System.Drawing.Size(80, 34);
+            this._import.TabIndex = 3;
+            this._import.BackColor = System.Drawing.Color.FromArgb(36, 60, 91);
+            this._import.Cursor = System.Windows.Forms.Cursors.Hand;
+            this._import.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(93, 119, 154);
+            this._import.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(53, 83, 121);
+            this._import.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this._import.ForeColor = System.Drawing.Color.White;
+            this._import.Text = "导入";
+            this._import.UseVisualStyleBackColor = false;
+            this._tips.SetToolTip(this._import, "断开当前协议后导入点表或恢复设备配置");
+            this._import.Click += new System.EventHandler(this.Import_Click);
+            //
+            // _export
+            //
+            this._export.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this._export.Location = new System.Drawing.Point(1220, 10);
+            this._export.Name = "_export";
+            this._export.Size = new System.Drawing.Size(80, 34);
+            this._export.TabIndex = 4;
+            this._export.BackColor = System.Drawing.Color.FromArgb(36, 60, 91);
+            this._export.Cursor = System.Windows.Forms.Cursors.Hand;
+            this._export.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(93, 119, 154);
+            this._export.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(53, 83, 121);
+            this._export.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this._export.ForeColor = System.Drawing.Color.White;
+            this._export.Text = "导出";
+            this._export.UseVisualStyleBackColor = false;
+            this._tips.SetToolTip(this._export, "导出当前协议的全部点位或设备配置");
+            this._export.Click += new System.EventHandler(this.Export_Click);
             //
             // deviceTabs
             //
@@ -4169,6 +4209,8 @@
         private System.Windows.Forms.Panel signalMark;
         private System.Windows.Forms.Label titleLabel;
         private System.Windows.Forms.Label _global;
+        private System.Windows.Forms.Button _import;
+        private System.Windows.Forms.Button _export;
         private System.Windows.Forms.TabControl deviceTabs;
         private System.Windows.Forms.TabPage tabVirtual;
         private System.Windows.Forms.Label pageVirtualConnectionTitle;
